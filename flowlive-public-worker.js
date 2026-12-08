@@ -293,7 +293,10 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/internal/leads")) return handleInternalLeads(request, env, url);
     if (url.pathname === "/api/waitlist") return handleWaitlist(request, env);
-    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/") || url.pathname === "/loja" || url.pathname.startsWith("/loja/")) {
+    // Rotas do app (ainda hospedado no Manus): redirecionar para o app.
+    // O Worker só serve a landing estática; sem isso, /console, /convite e /live/* virariam 404 do GitHub raw.
+    const APP_ROUTES = ["/admin", "/loja", "/console", "/convite", "/live"];
+    if (APP_ROUTES.some((base) => url.pathname === base || url.pathname.startsWith(`${base}/`))) {
       return Response.redirect(`${PRIVATE_APP_ORIGIN}${url.pathname}${url.search}`, 302);
     }
     if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, POST" } });
