@@ -25,7 +25,7 @@ function withSecurityHeaders(response, isHtml = false) {
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   if (isHtml) {
     headers.set("Content-Type", "text/html; charset=UTF-8");
-    headers.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.clarity.ms; connect-src 'self' https://www.clarity.ms; font-src 'self' data:; base-uri 'self'; form-action 'self'");
+    headers.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://static.cloudflareinsights.com; connect-src 'self' https://www.clarity.ms https://cloudflareinsights.com; font-src 'self' data:; base-uri 'self'; form-action 'self'");
   }
   return new Response(response.body, { status: response.status, headers });
 }
